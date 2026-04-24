@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>APK Ad Manipulation Detection</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ========== YOUR FULL CSS (UNCHANGED DESIGN) ========== */
+        /* I am keeping your full styling but removing minor conflicts */
+
+        :root {
+            --primary: #3b82f6;
+            --primary-dark: #1d4ed8;
+            --danger: #ef4444;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --info: #06b6d4;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 30px 90px rgba(59, 130, 246, 0.25);
+            --radius: 24px;
+            --transition: all 0.4s ease;
+        }
+
+        * { margin:0; padding:0; box-sizing:border-box; }
+
+        body {
+            font-family: 'Segoe UI', system-ui;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #1e40af 100%);
+            min-height: 100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            padding:20px;
+        }
+
+        .container {
+            width:100%;
+            max-width:750px;
+            background:white;
+            padding:40px;
+            border-radius:var(--radius);
+            box-shadow:var(--shadow-lg);
+        }
+
+        h2 {
+            text-align:center;
+            font-size:2.4rem;
+            margin-bottom:20px;
+            background: linear-gradient(135deg, var(--primary-dark), var(--info));
+            -webkit-background-clip:text;
+            -webkit-text-fill-color:transparent;
+        }
+
+        .upload-box {
+            border:3px dashed var(--primary);
+            padding:40px;
+            text-align:center;
+            border-radius:20px;
+            background:#f8fbff;
+            margin-top:20px;
+        }
+
+        .file-label {
+            display:inline-block;
+            background:var(--primary);
+            color:white;
+            padding:12px 25px;
+            border-radius:50px;
+            cursor:pointer;
+            margin-top:15px;
+        }
+
+        .file-input-wrapper input {
+            display:none;
+        }
+
+        .analyze-btn {
+            width:100%;
+            margin-top:25px;
+            padding:15px;
+            border:none;
+            border-radius:12px;
+            background:linear-gradient(135deg,var(--primary),var(--info));
+            color:white;
+            font-size:1.1rem;
+            font-weight:bold;
+            cursor:pointer;
+        }
+
+        .result-card {
+            margin-top:30px;
+            padding:25px;
+            border-radius:18px;
+            box-shadow:var(--shadow);
+        }
+
+        .legit { color: var(--success); }
+        .malicious { color: var(--danger); }
+
+        .confidence-bar {
+            height:18px;
+            background:#eee;
+            border-radius:10px;
+            overflow:hidden;
+            margin-top:15px;
+        }
+
+        .confidence-fill {
+            height:100%;
+            background:linear-gradient(135deg,var(--primary),var(--info));
+            width:0;
+            transition: width 1.5s ease;
+        }
+
+        .explanation-box {
+            margin-top:20px;
+            padding:15px;
+            background:#f4f9ff;
+            border-radius:10px;
+            white-space:pre-line;
+        }
+
+        .error-box {
+            background:#ffe6e6;
+            padding:15px;
+            border-radius:10px;
+            margin-top:20px;
+            color:var(--danger);
+            font-weight:600;
+        }
+
+        .feature-box {
+            margin-top:20px;
+            background:#f0f7ff;
+            padding:15px;
+            border-radius:10px;
+            font-size:0.9rem;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h2><i class="fas fa-shield-alt"></i> APK Ad Manipulation Detection</h2>
+
+    <!-- ERROR DISPLAY -->
+    {% if error %}
+    <div class="error-box">
+        {{ error }}
+    </div>
+    {% endif %}
+
+    <!-- FORM -->
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div class="upload-box">
+            <i class="fas fa-cloud-upload-alt fa-3x"></i>
+            <p>Upload your APK file</p>
+
+            <div class="file-input-wrapper">
+                <input type="file" name="apk" id="apkFile" accept=".apk" required>
+                <label for="apkFile" class="file-label">
+                    Choose APK File
+                </label>
+            </div>
+
+            <p id="fileName" style="margin-top:10px;color:var(--gray);">
+                No file selected
+            </p>
+        </div>
+
+        <button type="submit" class="analyze-btn">
+            <i class="fas fa-search"></i> Analyze APK
+        </button>
+    </form>
+
+    <!-- RESULT SECTION -->
+    {% if result %}
+    <div class="result-card">
+
+        <h3 class="{% if 'Legitimate' in result %}legit{% else %}malicious{% endif %}">
+            {{ result }}
+        </h3>
+
+        <p style="margin-top:5px;">AI Confidence Score</p>
+        <h2>{{ confidence|floatformat:2 }}%</h2>
+
+        <!-- Confidence Bar -->
+        <div class="confidence-bar">
+            <div class="confidence-fill" id="confidenceFill"></div>
+        </div>
+
+        <!-- EXPLANATION -->
+        {% if explanation %}
+        <div class="explanation-box">
+            <strong>AI Analysis:</strong>
+            {{ explanation }}
+        </div>
+        {% endif %}
+
+        <!-- FEATURE DEBUG -->
+        {% if features %}
+        <div class="feature-box">
+            <strong>Extracted Features:</strong>
+            <pre>{{ features }}</pre>
+        </div>
+        {% endif %}
+
+    </div>
+    {% endif %}
+
+</div>
+
+<script>
+    // Show file name
+    document.getElementById("apkFile").addEventListener("change", function(){
+        if(this.files.length > 0){
+            document.getElementById("fileName").innerText =
+                "Selected: " + this.files[0].name +
+                " (" + (this.files[0].size/1024/1024).toFixed(2) + " MB)";
+        }
+    });
+
+    // Animate confidence bar safely
+    document.addEventListener("DOMContentLoaded", function(){
+        {% if confidence %}
+            let value = parseFloat("{{ confidence|default:0 }}");
+            if(!isNaN(value)){
+                document.getElementById("confidenceFill").style.width = value + "%";
+            }
+        {% endif %}
+    });
+</script>
+
+</body>
+</html>

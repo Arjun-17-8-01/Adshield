@@ -1,0 +1,82 @@
+{% extends 'users/base.html' %}
+{% block content %}
+<!-- air_quality_data.html -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Network Data Records</title>
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous">
+    <style>
+    body{
+        background: url('');
+        }
+        .table th {
+            background-color: #f8f9fa; /* Light background color */
+            color: #212529; /* Text color */
+            text-shadow: 1px 1px 1px rgba(0,0,0,0.1); /* Text shadow for depth */
+            border: 1px solid #dee2e6; /* Border color */
+            padding: 8px; /* Padding around text */
+        }
+
+        .table th:first-child {
+            border-top-left-radius: 6px; /* Rounded corners for first header cell */
+        }
+
+        .table th:last-child {
+            border-top-right-radius: 6px; /* Rounded corners for last header cell */
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+    <h2 class="my-4">Network Data Records</h2>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Trust Direct</th>
+                <th>Trust Indirect</th>
+                <th>Trust Overall</th>
+                <th>Malicious Probability</th>
+                <th>Transmission Rate</th>
+                <th>PDR</th>
+                <th>Delay</th>
+                <th>Energy</th>
+                <th>Packet Loss</th>
+                <th>Anomaly Score</th>
+                <th>Attack Type</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in data %}
+                <tr>
+                    <td>{{ item.Trust_Direct }}</td>
+                    <td>{{ item.Trust_Indirect }}</td>
+                    <td>{{ item.Trust_Overall }}</td>
+                    <td>{{ item.Malicious_Prob }}</td>
+                    <td>{{ item.Trans_Rate }}</td>
+                    <td>{{ item.PDR }}</td>
+                    <td>{{ item.Delay }}</td>
+                    <td>{{ item.Energy }}</td>
+                    <td>{{ item.Packet_Loss }}</td>
+                    <td>{{ item.Anomaly_Score }}</td>
+                    <td>{{ item.Attack_Type }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+
+    <!-- Bootstrap JS and dependencies (optional, for dropdowns, modals, etc.) -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js" integrity="sha384-MhvrKQr3cmGQQp7ctqmwDJHvh1Nl3F4z4lGA6XgfsqeD66jZ+BZ6FtWSs6xFPO4u" crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js" integrity="sha384-B4gt1jrGC7Jh4AgTPSdUtOBvfO8sh+JcSQClaZ8NGI8n3I+2j4fVPgZyYfGYNbPm" crossorigin="anonymous"></script>
+</body>
+</html>
+
+
+{% endblock content %}

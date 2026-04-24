@@ -1,0 +1,115 @@
+{% extends "users/base.html" %}
+{% block title %}Profile Page{% endblock title %}
+{% block content %}
+<style>
+    body {
+        background: url("https://static.vecteezy.com/system/resources/previews/021/686/124/large_2x/blue-background-high-resolution-wallpaper-free-free-photo.jpg") no-repeat center center fixed;
+        background-size: cover;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .profile-container {
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
+        border-radius: 20px;
+        padding: 40px;
+        max-width: 700px;
+        margin: 50px auto;
+        color: #fff;
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    }
+
+    label {
+        font-weight: 500;
+        color: #fff;
+    }
+
+    .form-control, input, textarea, select {
+        border-radius: 10px;
+        border: 1px solid #ccc;
+        padding: 8px 12px;
+    }
+
+    .form-control:focus {
+        border-color: #5e2ced;
+        box-shadow: 0 0 0 0.2rem rgba(94, 44, 237, 0.25);
+    }
+
+    .btn-dark {
+        background-color: #5e2ced;
+        border-color: #5e2ced;
+        font-weight: 600;
+        margin-right: 10px;
+    }
+
+    .btn-dark:hover {
+        background-color: #764ba2;
+        border-color: #764ba2;
+    }
+
+    .account-img {
+        width: 120px;
+        height: 120px;
+        object-fit: cover;
+        border: 3px solid #fff;
+        box-shadow: 0 0 10px rgba(0,0,0,0.4);
+    }
+
+    h2 {
+        color: #fff;
+        font-weight: 600;
+    }
+
+    .alert {
+        background: rgba(255, 0, 0, 0.8);
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+    }
+
+</style>
+
+<div class="profile-container">
+    <div class="text-center mb-4">
+        <img class="rounded-circle account-img" src="{{ user.profile.avatar.url }}" alt="User Avatar">
+        <h2 class="mt-3">{{ user.username }}'s Profile</h2>
+    </div>
+
+    {% if user_form.errors %}
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <div id="form_errors">
+            {% for key, value in user_form.errors.items %}
+                <strong>{{ value }}</strong>
+            {% endfor %}
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    {% endif %}
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label>Username:</label>
+            {{ user_form.username }}
+        </div>
+        <div class="mb-3">
+            <label>Email:</label>
+            {{ user_form.email }}
+        </div>
+        <div class="mb-3">
+            <a href="{% url 'password_change' %}" class="btn btn-outline-light btn-sm">Change Password</a>
+        </div>
+        <div class="mb-3">
+            <label>Change Avatar:</label>
+            {{ profile_form.avatar }}
+        </div>
+        <div class="mb-3">
+            <label>Bio:</label>
+            {{ profile_form.bio }}
+        </div>
+        <button type="submit" class="btn btn-dark">Save Changes</button>
+        <button type="reset" class="btn btn-dark">Reset</button>
+    </form>
+</div>
+{% endblock content %}

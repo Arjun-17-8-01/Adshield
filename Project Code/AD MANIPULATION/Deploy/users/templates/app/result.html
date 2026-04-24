@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>APK Analysis Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+            padding: 40px;
+            color: white;
+        }
+
+        .container {
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(15px);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.12);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 20px;
+            background: rgba(255,255,255,0.1);
+        }
+
+        table, th, td {
+            border: 1px solid rgba(255,255,255,0.2);
+            border-collapse: collapse;
+            padding: 10px;
+            color: white;
+        }
+
+        .confidence-bar {
+            height: 25px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .confidence-fill {
+            height: 100%;
+            background: linear-gradient(to right,#00c6ff,#0072ff);
+            text-align: center;
+            font-weight: bold;
+        }
+
+        /* 🔥 FIXED 2 GRAPHS PER ROW */
+        .graph-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .graph-box {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            height: 320px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .graph-box canvas {
+            width: 100% !important;
+            height: 250px !important;
+        }
+
+        /* Responsive for mobile */
+        @media(max-width: 900px){
+            .graph-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>APK Analysis Dashboard</h1>
+
+    <h3>{{ result }}</h3>
+
+    <div class="card">
+        <h4>Model Confidence: {{ confidence }}%</h4>
+        <div class="confidence-bar">
+            <div class="confidence-fill" style="width: {{ confidence }}%">
+                {{ confidence }}%
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h4>Gemini Explanation</h4>
+        <p>{{ explanation }}</p>
+    </div>
+
+    <h3>Extracted Features</h3>
+    <table>
+        <tr>
+            <th>Feature</th>
+            <th>Value</th>
+        </tr>
+        {% for key, value in features.items %}
+        <tr>
+            <td>{{ key }}</td>
+            <td>{{ value }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <!-- 🔥 GRAPH SECTION -->
+    <div class="graph-grid">
+
+        <div class="graph-box">
+            <canvas id="barChart"></canvas>
+        </div>
+
+        <div class="graph-box">
+            <canvas id="pieChart"></canvas>
+        </div>
+
+        <div class="graph-box">
+            <canvas id="doughnutChart"></canvas>
+        </div>
+
+        <div class="graph-box">
+            <canvas id="probabilityChart"></canvas>
+        </div>
+
+        <div class="graph-box">
+            <canvas id="radarChart"></canvas>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    const data = {{ graph_data|safe }};
+    const labels = data.labels;
+    const values = data.values;
+
+    // Bar Chart
+    new Chart(document.getElementById("barChart"), {
+        type: "bar",
+        data: {
+            labels: labels,
+            datasets: [{
+                label: "Feature Detection",
+                data: values,
+                backgroundColor: "#2196f3"
+            }]
+        },
+        options:{ responsive:true, maintainAspectRatio:false }
+    });
+
+    // Pie Chart
+    new Chart(document.getElementById("pieChart"), {
+        type: "pie",
+        data: {
+            labels: ["Suspicious","Safe"],
+            datasets: [{
+                data: [data.suspicious_count, data.safe_count],
+                backgroundColor:["#ff5252","#4caf50"]
+            }]
+        },
+        options:{ responsive:true, maintainAspectRatio:false }
+    });
+
+    // Doughnut Chart
+    new Chart(document.getElementById("doughnutChart"), {
+        type: "doughnut",
+        data: {
+            labels: labels,
+            datasets: [{
+                data: values,
+                backgroundColor:[
+                    "#42a5f5","#26c6da","#7e57c2","#ff7043","#66bb6a"
+                ]
+            }]
+        },
+        options:{ responsive:true, maintainAspectRatio:false }
+    });
+
+    // Probability Comparison
+    new Chart(document.getElementById("probabilityChart"), {
+        type: "bar",
+        data: {
+            labels: ["Legitimate","Manipulative"],
+            datasets: [{
+                label: "Prediction Probability (%)",
+                data: [data.prob_legit, data.prob_malicious],
+                backgroundColor:["#4caf50","#ff5252"]
+            }]
+        },
+        options:{ responsive:true, maintainAspectRatio:false }
+    });
+
+    // Radar Chart
+    new Chart(document.getElementById("radarChart"), {
+        type: "radar",
+        data: {
+            labels: labels,
+            datasets: [{
+                label: "Risk Pattern",
+                data: values,
+                backgroundColor: "rgba(33,150,243,0.2)",
+                borderColor: "#2196f3",
+                pointBackgroundColor: "#2196f3"
+            }]
+        },
+        options:{ responsive:true, maintainAspectRatio:false }
+    });
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>IIOT attack</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="" name="keywords">
+    <meta content="" name="description">
+
+    <!-- Favicon -->
+    <link href="/static/img/favicon.ico" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Roboto:wght@500;700&display=swap" rel="stylesheet">
+
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="/static/lib/animate/animate.min.css" rel="stylesheet">
+    <link href="/static/lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+    <link href="/static/lib/tempusdominus/css/tempusdominus-bootstrap-4.min.css" rel="stylesheet" />
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="/static/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Template Stylesheet -->
+    <link href="/static/css/style.css" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Spinner Start -->
+    <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+        <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+            <span class="sr-only">Loading...</span>
+        </div>
+    </div>
+    <!-- Spinner End -->
+
+
+    <!-- Topbar Start -->
+    
+
+
+    <!-- Navbar Start -->
+    <div class="container-fluid nav-bar bg-light">
+        <nav class="navbar navbar-expand-lg navbar-light bg-white p-3 py-lg-0 px-lg-4">
+            <a href="" class="navbar-brand d-flex align-items-center m-0 p-0 d-lg-none">
+                <h1 class="text-primary m-0">Machine learning</h1>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+                <span class="fa fa-bars"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                {% if user.is_authenticated %}
+                <div class="navbar-nav me-auto">
+                    <a href="/" class="nav-item nav-link active">Home</a>
+                    <a href="{% url 'users-profile' %}" class="nav-item nav-link">Profile</a>
+                    <a href="{% url 'Deploy_8' %}" class="nav-item nav-link">Model</a>
+                    <div class="nav-item dropdown">
+                        
+                    </div>
+                    <a href="{% url 'Air_db' %}" class="nav-item nav-link">Database</a>
+                    <a href="{% url 'Basic_report' %}" class="nav-item nav-link">Report</a>
+                </div>
+                
+                    
+                    </div>
+                   
+                        <a href="{% url 'logout_view' %}" class="text-gray-100 hover:text-gray-200 px-4 py-2">Logout</a>
+                       
+                    </div>
+                            {% endif %}
+                </div>
+            </div>
+        </nav>
+    </div>
+    <!-- Navbar End -->
+
+
+    <!-- Carousel Start -->
+    <div class="container-fluid p-0 mb-5">
+    <div class="owl-carousel header-carousel position-relative">
+        <div class="owl-carousel-item position-relative">
+            <img class="img-fluid" src="https://utthunga.com/wp-content/uploads/2023/03/5-practical-applications-of-IIoT-in-industrial-automation.jpg" alt="">
+            <div class="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center" style="background: rgba(0, 0, 0, .4);">
+                <div class="container">
+                    <div class="row justify-content-start">
+                        <div class="col-10 col-lg-8">
+                            <h5 class="text-white text-uppercase mb-3 animated slideInDown">Cybersecurity & IIoT Protection</h5>
+                            <h1 class="display-3 text-white animated slideInDown mb-4">Predictive Defense Against IIoT Attacks</h1>
+                            <p class="fs-5 fw-medium text-white mb-4 pb-2">
+                                A robust machine learning-powered system designed to detect and predict potential cybersecurity threats in Industrial IoT environments. The platform helps safeguard critical infrastructure by identifying anomalous patterns and malicious behaviors.
+                            </p>
+                            {% if user.is_authenticated %}
+                            <a href="{% url 'Deploy_8' %}" class="btn btn-primary py-md-3 px-md-5 me-3 animated slideInLeft">Model</a>
+                            <a href="{% url 'Air_db' %}" class="btn btn-secondary py-md-3 px-md-5 animated slideInRight">Database</a>
+                            {% else %}
+                            <a href="{% url 'login' %}" class="btn btn-primary py-md-3 px-md-5 me-3 animated slideInLeft">Login</a>
+                            <a href="{% url 'users-register' %}" class="btn btn-secondary py-md-3 px-md-5 animated slideInRight">Register</a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="owl-carousel-item position-relative">
+            <img class="img-fluid" src="https://blogs.sw.siemens.com/wp-content/uploads/sites/68/2025/02/AdobeStock350888164_original-scaled.jpeg" alt="">
+            <div class="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center" style="background: rgba(0, 0, 0, .4);">
+                <div class="container">
+                    <div class="row justify-content-start">
+                        <div class="col-10 col-lg-8">
+                            <h5 class="text-white text-uppercase mb-3 animated slideInDown">IIoT Attack Detection Platform</h5>
+                            <h1 class="display-3 text-white animated slideInDown mb-4">Smart Industrial Threat Prediction System</h1>
+                            <p class="fs-5 fw-medium text-white mb-4 pb-2">
+                                Leveraging machine learning to enhance the security posture of Industrial IoT systems. The solution analyzes network traffic and device behavior to detect possible security breaches and classify attack types effectively.
+                            </p>
+                            {% if user.is_authenticated %}
+                            <a href="{% url 'Deploy_8' %}" class="btn btn-primary py-md-3 px-md-5 me-3 animated slideInLeft">Model</a>
+                            <a href="{% url 'Air_db' %}" class="btn btn-secondary py-md-3 px-md-5 animated slideInRight">Database</a>
+                            {% else %}
+                            <a href="{% url 'login' %}" class="btn btn-primary py-md-3 px-md-5 me-3 animated slideInLeft">Login</a>
+                            <a href="{% url 'users-register' %}" class="btn btn-secondary py-md-3 px-md-5 animated slideInRight">Register</a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- Carousel End -->
+
+{% if user.is_authenticated %}
+    <!-- Service Start -->
+   <div class="container-xxl py-5">
+    <div class="container">
+        <div class="row g-4">
+            <!-- Feature 1 -->
+            <div class="col-lg-4 col-md-6 service-item-top wow fadeInUp" data-wow-delay="0.1s">
+                <div class="overflow-hidden">
+                    <img class="img-fluid w-100 h-100" src="https://www.camsdata.in/CamsDataImages/fa43fd60-35c1-4f8b-b76a-14d570fa5267_goalimg.png" alt="">
+                </div>
+                <div class="d-flex align-items-center justify-content-between bg-light p-4">
+                    <h5 class="text-truncate me-3 mb-0">IIoT Threat Detection</h5>
+                    <a class="btn btn-square btn-outline-primary border-2 border-white flex-shrink-0" href=""><i class="fa fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <!-- Feature 2 -->
+            <div class="col-lg-4 col-md-6 service-item-top wow fadeInUp" data-wow-delay="0.3s">
+                <div class="overflow-hidden">
+                    <img class="img-fluid w-100 h-100" src="https://www.actian.com/wp-content/uploads/2023/11/Optimize-Behavior-Analysis-for-CX.jpg" alt="">
+                </div>
+                <div class="d-flex align-items-center justify-content-between bg-light p-4">
+                    <h5 class="text-truncate me-3 mb-0">Anomaly Behavior Analysis</h5>
+                    <a class="btn btn-square btn-outline-primary border-2 border-white flex-shrink-0" href=""><i class="fa fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <!-- Feature 3 -->
+            <div class="col-lg-4 col-md-6 service-item-top wow fadeInUp" data-wow-delay="0.5s">
+                <div class="overflow-hidden">
+                    <img class="img-fluid w-100 h-100" src="https://kangarootime.com.au/wp-content/uploads/2023/04/what-is-risk-managment-in-childcare.png" alt="">
+                </div>
+                <div class="d-flex align-items-center justify-content-between bg-light p-4">
+                    <h5 class="text-truncate me-3 mb-0">Industrial Risk Assessment</h5>
+                    <a class="btn btn-square btn-outline-primary border-2 border-white flex-shrink-0" href=""><i class="fa fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- Service End -->
+
+
+    <!-- About Start -->
+    <div class="container-xxl py-5">
+    <div class="container">
+        <div class="row g-5">
+            <!-- Text Column -->
+            <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s">
+                <h6 class="text-secondary text-uppercase">About Us</h6>
+                <h1 class="mb-4">Pioneering IIoT Attack Prediction & Cybersecurity Solutions</h1>
+                <p class="mb-4">
+                    Our platform empowers industrial systems with intelligent machine learning tools to identify potential cyber threats within IIoT infrastructures. Built with precision and reliability in mind, our system offers a proactive approach to industrial safety and operational integrity.
+                </p>
+                <p class="fw-medium text-primary"><i class="fa fa-check text-success me-3"></i>Machine learning-based threat identification</p>
+                <p class="fw-medium text-primary"><i class="fa fa-check text-success me-3"></i>Support for diverse IIoT environments</p>
+                <p class="fw-medium text-primary"><i class="fa fa-check text-success me-3"></i>Continuous system improvement through data insights</p>
+                <div class="bg-primary d-flex align-items-center p-4 mt-5">
+                    <div class="d-flex flex-shrink-0 align-items-center justify-content-center bg-white" style="width: 60px; height: 60px;">
+                        <i class="fa fa-shield-alt fa-2x text-primary"></i>
+                    </div>
+                    <div class="ms-3">
+                        <p class="fs-5 fw-medium mb-2 text-white">Secure Your IIoT Systems</p>
+                        <h3 class="m-0 text-secondary">Machine Learning</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Image Column -->
+            <div class="col-lg-6 pt-4" style="min-height: 500px;">
+                <div class="position-relative h-100 wow fadeInUp" data-wow-delay="0.5s">
+                    <img class="position-absolute img-fluid w-100 h-100" src="https://www.willbhurd.com/wp-content/uploads/2023/01/DALL%C2%B7E-2024-01-07-08.01.49-An-eye-catching-and-informative-lead-image-for-a-blog-about-artificial-intelligence-for-beginners.-The-image-should-visually-represent-the-concept-of-.png" style="object-fit: cover; padding: 0 0 50px 100px;" alt="Cybersecurity Monitoring">
+                    <img class="position-absolute start-0 bottom-0 img-fluid bg-white pt-2 pe-2 w-50 h-50" src="https://mediaassets.cbre.com/-/media/project/cbre/shared-site/insights/articles/ai-impact-on-workplace/ai-impact-on-workplace-1.jpg" style="object-fit: cover;" alt="Machine Learning Analysis">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- About End -->
+
+
+    <!-- Fact Start -->
+    <div class="container-fluid fact bg-dark my-5 py-5">
+    <div class="container">
+        <div class="row g-4">
+            <!-- Experience -->
+            <div class="col-md-6 col-lg-3 text-center wow fadeIn" data-wow-delay="0.1s">
+                <i class="fa fa-brain fa-2x text-white mb-3"></i>
+                <h2 class="text-white mb-2" data-toggle="counter-up">5</h2>
+                <p class="text-white mb-0">Years in ML-Powered Security</p>
+            </div>
+            <!-- Expert Team -->
+            <div class="col-md-6 col-lg-3 text-center wow fadeIn" data-wow-delay="0.3s">
+                <i class="fa fa-user-shield fa-2x text-white mb-3"></i>
+                <h2 class="text-white mb-2" data-toggle="counter-up">25</h2>
+                <p class="text-white mb-0">Cybersecurity Experts</p>
+            </div>
+            <!-- Clients -->
+            <div class="col-md-6 col-lg-3 text-center wow fadeIn" data-wow-delay="0.5s">
+                <i class="fa fa-industry fa-2x text-white mb-3"></i>
+                <h2 class="text-white mb-2" data-toggle="counter-up">100+</h2>
+                <p class="text-white mb-0">Secured Industrial Clients</p>
+            </div>
+            <!-- Projects -->
+            <div class="col-md-6 col-lg-3 text-center wow fadeIn" data-wow-delay="0.7s">
+                <i class="fa fa-lock fa-2x text-white mb-3"></i>
+                <h2 class="text-white mb-2" data-toggle="counter-up">75</h2>
+                <p class="text-white mb-0">Completed Security Deployments</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- Fact End -->
+
+
+    <!-- Service Start -->
+    <div class="container-fluid py-5 px-4 px-lg-0">
+    <div class="row g-0">
+        <!-- Sidebar -->
+        <div class="col-lg-3 d-none d-lg-flex">
+            <div class="d-flex align-items-center justify-content-center bg-primary w-100 h-100">
+                <h1 class="display-3 text-white m-0" style="transform: rotate(-90deg);">Artificial Intelligence.</h1>
+            </div>
+        </div>
+        <!-- Main Content -->
+        <div class="col-md-12 col-lg-9">
+            <div class="ms-lg-5 ps-lg-5">
+                <div class="text-center text-lg-start wow fadeInUp" data-wow-delay="0.1s">
+                    <h6 class="text-secondary text-uppercase">Our Services</h6>
+                    <h1 class="mb-5">Explore Our Cybersecurity Solutions</h1>
+                </div>
+                <div class="owl-carousel service-carousel position-relative wow fadeInUp" data-wow-delay="0.1s">
+                    
+                    <!-- Service 1 -->
+                    <div class="bg-light p-4">
+                        <div class="d-flex align-items-center justify-content-center border border-5 border-white mb-4" style="width: 75px; height: 75px;">
+                            <i class="fa fa-shield-alt fa-2x text-primary"></i>
+                        </div>
+                        <h4 class="mb-3">IIoT Attack Detection</h4>
+                        <p>Advanced machine learning models detect potential threats across industrial IoT networks using data pattern analysis.</p>
+                        <p class="text-primary fw-medium"><i class="fa fa-check text-success me-2"></i>ML-Based Detection</p>
+                        <p class="text-primary fw-medium"><i class="fa fa-check text-success me-2"></i>High Accuracy</p>
+                        <p class="text-primary fw-medium"><i class="fa fa-check text-success me-2"></i>Scalable Integration</p>
+                        <a href="" class="btn bg-white text-primary w-100 mt-2">Read More<i class="fa fa-arrow-right text-secondary ms-2"></i></a>
+                    </div>
+
+                    <!-- Service 2 -->
+                    <div class="bg-light p-4">
+                        <div class="d-flex align-items-center justify-content-center border border-5 border-white mb-4" style="width: 75px; height: 75px;">
+                            <i class="fa fa-network-wired fa-2x text-primary"></i>
+                        </div>
+                        <h4 class="mb-3">Network Anomaly Analysis</h4>
+                        <p>Monitors device behaviors to flag unusual activity and identify unauthorized access or compromised systems.</p>
+                        <p class="text-primary fw-medium"><i class="fa fa-check text-success me-2"></i>Behavior Monitoring</p>
+                        <p class="text-primary fw-medium"><i class="fa fa-check text-success me-2"></i>Anomaly Detection</p>
+                        <p class="text-primary fw-medium"><i class="fa fa-check text-success me-2"></i>Insightful Reports</p>
+                        <a href="" class="btn bg-white text-primary w-100 mt-2">Read More<i class="fa fa-arrow-right text-secondary ms-2"></i></a>
+                    </div>
+
+                    <!-- Service 3 -->
+                    <div class="bg-light p-4">
+                        <div class="d-flex align-items-center justify-content-center border border-5 border-white mb-4" style="width: 75px; height: 75px;">
+                            <i class="fa fa-user-shield fa-2x text-primary"></i>
+                        </div>
+                        <h4 class="mb-3">Industrial System Security</h4>
+                        <p>Protect industrial assets and control systems from evolving cyber threats through predictive analytics and continuous learning.</p>
+                        <p class="text-primary fw-medium"><i class="fa fa-check text-success me-2"></i>Secure Infrastructure</p>
+                        <p class="text-primary fw-medium"><i class="fa fa-check text-success me-2"></i>AI Security Models</p>
+                        <p class="text-primary fw-medium"><i class="fa fa-check text-success me-2"></i>Compliance Ready</p>
+                        <a href="" class="btn bg-white text-primary w-100 mt-2">Read More<i class="fa fa-arrow-right text-secondary ms-2"></i></a>
+                    </div>
+
+                    <!-- Service 4 -->
+                    <div class="bg-light p-4">
+                        <div class="d-flex align-items-center justify-content-center border border-5 border-white mb-4" style="width: 75px; height: 75px;">
+                            <i class="fa fa-database fa-2x text-primary"></i>
+                        </div>
+                        <h4 class="mb-3">Threat Data Management</h4>
+                        <p>Efficiently manage and analyze large-scale IIoT threat data to improve detection models and strengthen defenses.</p>
+                        <p class="text-primary fw-medium"><i class="fa fa-check text-success me-2"></i>Secure Data Storage</p>
+                        <p class="text-primary fw-medium"><i class="fa fa-check text-success me-2"></i>Threat Logging</p>
+                        <p class="text-primary fw-medium"><i class="fa fa-check text-success me-2"></i>Analytics-Driven Updates</p>
+                        <a href="" class="btn bg-white text-primary w-100 mt-2">Read More<i class="fa fa-arrow-right text-secondary ms-2"></i></a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- Service End -->
+
+
+    <!-- Booking Start -->
+   <div class="container-fluid my-5 px-0">
+    <div class="video wow fadeInUp" data-wow-delay="0.1s">
+        <!-- Video Play Button -->
+      <button type="button" class="btn-play" data-bs-toggle="modal" data-src="https://www.youtube.com/embed/HmbUJEShA-8" data-bs-target="#videoModal">
+            <span></span>
+        </button>
+
+        <!-- Video Modal -->
+        <div class="modal fade" id="videoModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content rounded-0">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalLabel">Watch Platform Overview</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <!-- 16:9 aspect ratio -->
+                        <div class="ratio ratio-16x9">
+                            <iframe class="embed-responsive-item" src="" id="video" allowfullscreen allowscriptaccess="always" allow="autoplay"></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Video Caption -->
+        <h1 class="text-white mb-4">Predictive IIoT Cybersecurity Platform</h1>
+        <h3 class="text-white mb-0">Proactive Defense. Scalable Intelligence.</h3>
+    </div>
+
+    <!-- Booking Form -->
+   
+    </div>
+</div>
+
+    <!-- Booking End -->
+
+<!-- Team Start -->
+<!-- Team Start -->
+<div class="container-xxl py-5">
+    <div class="container">
+        <div class="text-center wow fadeInUp" data-wow-delay="0.1s">
+            <h6 class="text-secondary text-uppercase">Our Technicians</h6>
+            <h1 class="mb-5">Our Cybersecurity Experts</h1>
+        </div>
+        <div class="row g-4">
+            <!-- Expert 1 -->
+            <div class="col-lg-3 col-md-6 d-flex align-items-stretch wow fadeInUp" data-wow-delay="0.1s">
+                <div class="team-item w-100">
+                    <div class="position-relative overflow-hidden">
+                        <img class="img-fluid w-100" style="height: 300px; object-fit: cover;" src="https://upload.wikimedia.org/wikipedia/commons/a/a4/Lt_Gen_MU_Nair.jpg" alt="">
+                    </div>
+                    <div class="team-text text-center">
+                        <div class="bg-light">
+                            <h5 class="fw-bold mb-0">Lt Gen M U Nair</h5>
+                            <small>National Cybersecurity Coordinator, India</small>
+                        </div>
+                        <div class="bg-primary">
+                            <a class="btn btn-square mx-1" href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a class="btn btn-square mx-1" href="#"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Expert 2 -->
+            <div class="col-lg-3 col-md-6 d-flex align-items-stretch wow fadeInUp" data-wow-delay="0.3s">
+                <div class="team-item w-100">
+                    <div class="position-relative overflow-hidden">
+                        <img class="img-fluid w-100" style="height: 300px; object-fit: cover;" src="https://ismg.events/wp-content/uploads/2023/06/dr-sanjay-bahl.jpg" alt="">
+                    </div>
+                    <div class="team-text text-center">
+                        <div class="bg-light">
+                            <h5 class="fw-bold mb-0">Sanjay Bahl</h5>
+                            <small>Director General, CERT-In</small>
+                        </div>
+                        <div class="bg-primary">
+                            <a class="btn btn-square mx-1" href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a class="btn btn-square mx-1" href="#"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Expert 3 -->
+            <div class="col-lg-3 col-md-6 d-flex align-items-stretch wow fadeInUp" data-wow-delay="0.5s">
+                <div class="team-item w-100">
+                    <div class="position-relative overflow-hidden">
+                        <img class="img-fluid w-100" style="height: 300px; object-fit: cover;" src="https://ciaconference.com/ymeeltuk/2020/10/gulshan.jpg" alt="">
+                    </div>
+                    <div class="team-text text-center">
+                        <div class="bg-light">
+                            <h5 class="fw-bold mb-0">Dr. Gulshan Rai</h5>
+                            <small>Former National Cybersecurity Coordinator</small>
+                        </div>
+                        <div class="bg-primary">
+                            <a class="btn btn-square mx-1" href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a class="btn btn-square mx-1" href="#"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Expert 4 -->
+            <div class="col-lg-3 col-md-6 d-flex align-items-stretch wow fadeInUp" data-wow-delay="0.7s">
+                <div class="team-item w-100">
+                    <div class="position-relative overflow-hidden">
+                        <img class="img-fluid w-100" style="height: 300px; object-fit: cover;" src="https://miro.medium.com/v2/resize:fit:1358/1*zjlnvHrdJrdjjK-HKbHLag.jpeg" alt="">
+                    </div>
+                    <div class="team-text text-center">
+                        <div class="bg-light">
+                            <h5 class="fw-bold mb-0">Rajshekhar Rajaharia</h5>
+                            <small>Independent Cybersecurity Researcher</small>
+                        </div>
+                        <div class="bg-primary">
+                            <a class="btn btn-square mx-1" href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a class="btn btn-square mx-1" href="#"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Team End -->
+
+<!-- Team End -->
+
+
+    <!-- Team End -->
+
+
+ 
+
+
+ 
+    <!-- Footer End -->
+
+
+    <!-- Back to Top -->
+    <a href="#" class="btn btn-lg btn-primary btn-lg-square rounded-0 back-to-top"><i class="bi bi-arrow-up"></i></a>
+    
+            {% endif %}
+
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/static/lib/wow/wow.min.js"></script>
+    <script src="/static/lib/easing/easing.min.js"></script>
+    <script src="/static/lib/waypoints/waypoints.min.js"></script>
+    <script src="/static/lib/counterup/counterup.min.js"></script>
+    <script src="/static/lib/owlcarousel/owl.carousel.min.js"></script>
+    <script src="/static/lib/tempusdominus/js/moment.min.js"></script>
+    <script src="/static/lib/tempusdominus/js/moment-timezone.min.js"></script>
+    <script src="/static/lib/tempusdominus/js/tempusdominus-bootstrap-4.min.js"></script>
+
+    <!-- Template Javascript -->
+    <script src="/static/js/main.js"></script>
+</body>
+
+</html>

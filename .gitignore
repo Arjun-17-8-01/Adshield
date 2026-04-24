@@ -1,0 +1,9 @@
+Apk\ files/ 
+*.apk 
+*.zip 
+*.pkl 
+*.csv 
+media/ 
+temp_apk/ 
+.ipynb_checkpoints/ 
+__pycache__/ 
